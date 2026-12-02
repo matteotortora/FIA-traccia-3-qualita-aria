@@ -67,3 +67,21 @@ Risultato globale a terminale: **Stazione con maggior numero di superamenti: S02
 ## Estensione facoltativa
 
 Consentire all’utente di specificare la soglia di riferimento.
+
+## Interfaccia concordata
+
+Il progetto è suddiviso in due moduli:
+
+- `main.py` (branch `interface`): lettura del CSV, acquisizione degli input, filtraggio temporale, visualizzazione e salvataggio dei risultati.
+- `analysis.py` (branch `computation`): elaborazione statistica dei dati, senza interazione con l'utente né lettura o scrittura di file.
+
+I dati sono rappresentati mediante una lista di dizionari contenenti almeno le chiavi `date` (stringa YYYY-MM-DD), `station` (stringa) e `pm10` (intero).
+
+Il modulo `analysis.py` espone le seguenti funzioni:
+
+- `calculate_statistics(data, threshold=50)`: restituisce una lista di dizionari contenenti le chiavi `station`, `mean_pm10`, `n_exceedances` e `mean_excess`.
+- `station_with_most_exceedances(statistics)`: restituisce l'identificativo della stazione con il maggior numero di superamenti. In caso di parità viene selezionata la stazione alfabeticamente precedente.
+
+Le statistiche vengono calcolate senza arrotondamenti intermedi. La formattazione a due cifre decimali viene applicata esclusivamente durante la stampa e il salvataggio dei risultati.
+
+Entrambi i moduli utilizzano esclusivamente la libreria standard di Python.
