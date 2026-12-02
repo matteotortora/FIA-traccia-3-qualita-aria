@@ -67,3 +67,8 @@ Risultato globale a terminale: **Stazione con maggior numero di superamenti: S02
 ## Estensione facoltativa
 
 Consentire all’utente di specificare la soglia di riferimento.
+
+## Interfaccia Concordata
+- prima funzione: `concentrazione_media` — parametri: `misurazioni (list[dict])` — valore restituito: `media (list[dict])`
+- seconda funzione: `misurazioni_superiori_e_superamento_medio` — parametri: `misurazioni (list[dict]), soglia (float)` — valori restituiti: `numero_mis_superiori (int), sup_medio (float)`
+- terza funzione: `stazione_maggior_superamenti` — parametri: `statistiche_stazioni (list[dict])` — valore restituito: `stazione_top (str)`
